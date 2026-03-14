@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+Proyecto simple de ecommerce hecho con React y TypeScript. La aplicación consume productos desde una API externa y los muestra en tarjetas en la pantalla.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tecnologías usadas
+- React
+- TypeScript
+- Vite
+- CSS
 
-Currently, two official plugins are available:
+API utilizada
+https://fakestoreapi.com/products
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Qué hace el proyecto
+- Conecta con una API para obtener una lista de productos.
+- Guarda los productos en un estado usando useState.
+- Usa useEffect para hacer la petición al cargar la aplicación.
+- Recorre los productos y genera una tarjeta por cada uno.
+- Cada tarjeta muestra información básica como título, precio e imagen.
+- Los productos se organizan dentro de un contenedor con estilos CSS.
 
-## React Compiler
+Estructura básica
+src
+- App.tsx (maneja la lógica principal y el consumo del API)
+- components/
+  - ProductCard.tsx (componente de tarjeta de producto)
+- css para estilos de tarjetas y contenedor
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Estilos
+- Se creó un contenedor para todas las tarjetas.
+- El fondo de la página usa un gradiente rosado a morado.
+- Las tarjetas tienen estilos básicos con borde, sombra y espaciado.
 
-## Expanding the ESLint configuration
+Objetivo
+Practicar conceptos básicos de React como componentes, props, estado, consumo de APIs y renderizado de listas usando TypeScript.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Autor: Kevin Stiward Balvin Garcia
